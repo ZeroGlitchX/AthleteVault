@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #111318;
+  background: #eef2f7;
+  font-family: var(--font-ubuntu-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:is(span, div, a, button).rounded-full[class*="px-"][class*="py-"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.5rem;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.35in;
+  }
+
+  @page scoresheet-landscape {
+    size: letter landscape;
+    margin: 0.25in;
+  }
+
+  body {
+    background: white;
+  }
+
+  .scoresheet-print-page {
+    page: scoresheet-landscape;
+    min-height: 7.15in;
+    break-after: page;
+    break-inside: avoid;
+    padding-bottom: 0.08in;
+  }
+
+  .scoresheet-print-page:last-child {
+    break-after: auto;
+  }
+}

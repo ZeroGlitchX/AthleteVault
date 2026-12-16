@@ -1,0 +1,26 @@
+# Production edge. TLS for athletevault.net is issued automatically via
+# Let's Encrypt once DNS points at this server; until then the http://
+# catch-all serves the app by raw IP.
+athletevault.net {
+	# Baseline security headers. /register/* is deliberately excluded from
+	# X-Frame-Options: the registration form is designed to be embedded in
+	# league websites via iframe.
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	@notFramable not path /register/*
+	header @notFramable X-Frame-Options "SAMEORIGIN"
+
+	reverse_proxy web:3000
+}
+
+www.athletevault.net {
+	redir https://athletevault.net{uri} permanent
+}
+
+http:// {
+	reverse_proxy web:3000
+}

@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+backups/
+certs/
+docs/
+.claude/
+.codex/
+.vscode/
+# Archived/decluttered files — kept on disk, excluded from version control
+/archive/
+.env
+.env.local
+.env.*.local
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo

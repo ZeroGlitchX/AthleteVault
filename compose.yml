@@ -1,0 +1,93 @@
+name: athletevault
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    command: npm run dev
+    env_file:
+      - path: .env
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      DATABASE_URL: postgres://${POSTGRES_USER:-athletevault}:${POSTGRES_PASSWORD:-athletevault_dev}@db:5432/${POSTGRES_DB:-athletevault_dev}
+      AUTH_PROVIDER: ${AUTH_PROVIDER:-local}
+      ALLOW_DEMO_AUTH: ${ALLOW_DEMO_AUTH:-true}
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:-}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+      NEXT_PUBLIC_CLERK_SIGN_IN_URL: ${NEXT_PUBLIC_CLERK_SIGN_IN_URL:-/sign-in}
+      NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL: ${NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL:-/login}
+      NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL: ${NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL:-/login}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+      APP_RELEASE: ${APP_RELEASE:-local}
+      NEXT_ALLOWED_ORIGINS: ${NEXT_ALLOWED_ORIGINS:-athletevault.local,localhost,127.0.0.1}
+    expose:
+      - "3000"
+    volumes:
+      - .:/app
+      - web_node_modules:/app/node_modules
+      - web_next_cache:/app/.next
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  proxy:
+    image: nginx:1.27-alpine
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      DEV_HOSTNAME: ${DEV_HOSTNAME:-athletevault.local}
+      HTTPS_PORT: ${HTTPS_PORT:-3443}
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+      - "${HTTPS_PORT:-3443}:443"
+    volumes:
+      - ./ops/nginx/dev.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./certs/dev/server.crt:/etc/nginx/certs/server.crt:ro
+      - ./certs/dev/server.key:/etc/nginx/certs/server.key:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -q --spider --no-check-certificate https://127.0.0.1/api/health || exit 1"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-athletevault}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-athletevault_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-athletevault_dev}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-athletevault} -d ${POSTGRES_DB:-athletevault_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  web_node_modules:
+  web_next_cache:
