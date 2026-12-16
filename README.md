@@ -1,18 +1,33 @@
 # AthleteVault
 
-AthleteVault is a basketball-first coaching intelligence platform for youth
-teams and small leagues. It combines roster and schedule operations, official
-game records, parent-scoped access, and provider-neutral **Bench Notes** for
-lineup and practice planning.
+**Youth basketball league management with built-in coaching intelligence.**
+
+![AthleteVault landing page](.github/screenshots/home.png)
+
+AthleteVault gives a youth basketball league one place to run its season, from
+registration through playoffs, and gives its coaches decision support on game day.
+
+- **Leagues** get a public league site with guardian-first player registration and
+  coach applications, plus League Ops for seasons, divisions, teams, scheduling,
+  official results, standings, and postseason.
+- **Coaches** get a team workspace for roster, schedule, attendance, and pre-game
+  summaries, plus **Bench Notes**: explainable lineup and practice suggestions from
+  an AI provider (Anthropic), with a rules-based fallback. Player names are replaced
+  with aliases before anything leaves the server.
+- **Parents** get a read-only family portal with schedules, RSVPs, team news,
+  standings, and calendar export.
+- **Scorekeepers** keep score from a phone, with period tracking and audited undo.
+- **Platform admins** provision leagues and manage roles from a single console.
+
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS, and PostgreSQL 17, and
+packaged with Docker Compose. Clerk (sign-in), Stripe (league checkout), Resend
+(email), and Anthropic (Bench Notes) are all optional. The app runs fully offline
+with seeded demo data.
 
 > **Archived project.** AthleteVault has been decommissioned. The hosted service,
 > its domain, and its Stripe, Clerk, and Resend integrations are shut down, and no
 > production data exists. The source is published as-is for anyone who wants to
 > run, study, or fork it. Bring your own keys for any third-party service.
-
-The app supports self-serve league purchase (Stripe Checkout), a public
-one-click demo league, and either seeded local sessions or Clerk-backed
-verified identities.
 
 ## Quick Start
 
@@ -41,6 +56,96 @@ The account opens the platform console at `/platform-admin`. **Change it
 before exposing the app to anyone.** Run `npm run auth:generate-break-glass`
 and paste the printed values into `.env`. To require an authenticator code as
 well, set `BREAK_GLASS_TOTP_SECRET`. When it is blank, sign-in is password-only.
+
+## Screenshots
+
+All screenshots show the fictional seeded demo league (Northstar Hoops AAU).
+
+### Public site
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/pricing.png" alt="Pricing"><br><sub>Pricing</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/get-started.png" alt="Get started"><br><sub>Get started</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/home-demo-league.png" alt="One-click demo league"><br><sub>One-click demo league</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/league-site.png" alt="League site"><br><sub>League site</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/registration.png" alt="Guardian-first player registration"><br><sub>Guardian-first player registration</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-application.png" alt="Coach application"><br><sub>Coach application</sub></td>
+  </tr>
+</table>
+
+### Coach workspace
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-workspace.png" alt="Coach view"><br><sub>Coach view</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-bench-notes.png" alt="Bench Notes"><br><sub>Bench Notes</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-bench-notes-history.png" alt="Bench Notes history"><br><sub>Bench Notes history</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-pregame.png" alt="Pre-game summary"><br><sub>Pre-game summary</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-roster.png" alt="Roster"><br><sub>Roster</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-schedule.png" alt="Schedule"><br><sub>Schedule</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-game.png" alt="Game detail"><br><sub>Game detail</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-standings.png" alt="Standings and postseason"><br><sub>Standings and postseason</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/coach-team-manage.png" alt="Team management"><br><sub>Team management</sub></td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+### League Ops
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/league-ops.png" alt="League overview"><br><sub>League overview</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/league-schedule.png" alt="League schedule"><br><sub>League schedule</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/league-registrations.png" alt="Registration pool"><br><sub>Registration pool</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/league-results.png" alt="Official results"><br><sub>Official results</sub></td>
+  </tr>
+</table>
+
+### Parents, sign-in, and platform admin
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/parent-portal.png" alt="Parent portal"><br><sub>Parent portal</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/login.png" alt="Sign-in (seeded local sessions)"><br><sub>Sign-in (seeded local sessions)</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/break-glass-login.png" alt="Super-admin login"><br><sub>Super-admin login</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/platform-admin.png" alt="Platform console"><br><sub>Platform console</sub></td>
+  </tr>
+</table>
+
+### Legal pages
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/screenshots/privacy.png" alt="Privacy policy"><br><sub>Privacy policy</sub></td>
+    <td width="50%" valign="top"><img src=".github/screenshots/terms.png" alt="Terms of service"><br><sub>Terms of service</sub></td>
+  </tr>
+</table>
+
+### Mobile
+
+<table>
+  <tr>
+    <td valign="top"><img src=".github/screenshots/mobile-home.png" alt="Landing page on a phone" width="300"><br><sub>Landing page</sub></td>
+    <td valign="top"><img src=".github/screenshots/mobile-scoreboard.png" alt="Phone scoreboard" width="300"><br><sub>Phone scoreboard</sub></td>
+  </tr>
+</table>
 
 ## Current Capabilities
 
